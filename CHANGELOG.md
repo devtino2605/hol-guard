@@ -97,6 +97,75 @@ Older releases are preserved in the [changelog archive](docs/changelog-archive.m
 * **native:** a package-intent parse now sends the caller's `PATH` to the resident. The resident is long-lived, so its own `PATH` is the one it was spawned with; a manager it cannot resolve (`npx` from a test or tool directory) made the TypeScript launch evidence incomplete and sent a contained typecheck back to review even though the caller resolved the manager fine.
 * **native:** a resident that answers a context-digest request with its own error envelope is now reported by that code — and recorded against the resilience breaker — instead of being flattened into `native_context_digest_result_invalid`. An envelope outside the contract keeps its code in the rejection reason, and a rejected result names the contract clause that rejected it with the offending keys, so a foreign frame, a stale frame and a truncated read are no longer indistinguishable.
 
+## [3.64.0](https://github.com/hashgraph-online/hol-guard/compare/v3.63.0...v3.64.0) (2026-12-24)
+
+
+### Features
+
+* **browser:** watch driver tool drift and draft profiles from a live driver ([1fd8ca2](https://github.com/hashgraph-online/hol-guard/commit/1fd8ca2c80a0fc642bc88750ad0d4e787287aa82)), closes [#10859](https://github.com/hashgraph-online/hol-guard/issues/10859)
+* **dashboard:** show the plan name and remaining credits for a connected account ([112a206](https://github.com/hashgraph-online/hol-guard/commit/112a206e4fd950825d5cf65f1fcb92e6440ff4f5))
+* **extensions:** add command.agent-guard community extension ([#10891](https://github.com/hashgraph-online/hol-guard/issues/10891)) ([85728d0](https://github.com/hashgraph-online/hol-guard/commit/85728d06ec458995f101ca28fc2d2dc0465bdb88))
+* **extensions:** review remote logins that bring their own settings ([#10889](https://github.com/hashgraph-online/hol-guard/issues/10889)) ([45903ee](https://github.com/hashgraph-online/hol-guard/commit/45903ee71592264623a873de75ccabb1bae46c31))
+* **mcp-servers:** add the clipcmd MCP contribution ([#10928](https://github.com/hashgraph-online/hol-guard/issues/10928)) ([49d619e](https://github.com/hashgraph-online/hol-guard/commit/49d619ed6010c88e5c5759aa579386869b05f5ee))
+* **rust:** bind portable approval claim sources in the native store ([#10830](https://github.com/hashgraph-online/hol-guard/issues/10830)) ([c6f90c6](https://github.com/hashgraph-online/hol-guard/commit/c6f90c6e58cde107184ced032c6a6f2859b5f434))
+* **sandbox:** run commands across the user's projects in the sandbox ([e7a9853](https://github.com/hashgraph-online/hol-guard/commit/e7a9853d802d1a41d3622e17e70c624e25505bc8)), closes [#10924](https://github.com/hashgraph-online/hol-guard/issues/10924)
+* **sandbox:** start the workspace sandbox on current Linux releases ([bfc70a7](https://github.com/hashgraph-online/hol-guard/commit/bfc70a7eb8582ea518bcb149ab6d5306838ad9f3)), closes [#10933](https://github.com/hashgraph-online/hol-guard/issues/10933)
+
+
+### Bug Fixes
+
+* **browser:** send each relayed browser message at once ([319fd47](https://github.com/hashgraph-online/hol-guard/commit/319fd4758e285a1018ba358600befa21dca63349)), closes [#10918](https://github.com/hashgraph-online/hol-guard/issues/10918)
+* **ci:** allow for clock rounding in the installed Desktop bootstrap check ([0b18bb9](https://github.com/hashgraph-online/hol-guard/commit/0b18bb9c6c08d3999cccf36062c388c03c2a5280)), closes [#10932](https://github.com/hashgraph-online/hol-guard/issues/10932)
+* **ci:** reuse the compiler's saved work on pull requests ([1056095](https://github.com/hashgraph-online/hol-guard/commit/1056095c7936703021cd1fe9b328c9cf128211d8)), closes [#10942](https://github.com/hashgraph-online/hol-guard/issues/10942)
+* **clusters:** require both confirmations and simplify setup ([033abea](https://github.com/hashgraph-online/hol-guard/commit/033abea2acb9b305682a2df9e82a6fe15583a48b))
+* **clusters:** simplify note sharing and project access ([778a593](https://github.com/hashgraph-online/hol-guard/commit/778a593289507d224ab1c5c4041aca141b875504)), closes [#10896](https://github.com/hashgraph-online/hol-guard/issues/10896)
+* **daemon:** recover on its own when a lost hook launcher blocks policy updates ([8059438](https://github.com/hashgraph-online/hol-guard/commit/8059438e41303e8625f187ce16ea3dc1dbf7ade4))
+* **daemon:** recover when Guard cannot finish publishing its policy ([3d16553](https://github.com/hashgraph-online/hol-guard/commit/3d1655305e84d3841678702763d311b02d4667d4)), closes [#10906](https://github.com/hashgraph-online/hol-guard/issues/10906)
+* **daemon:** retry a failed command pack check soon after an update ([644aab4](https://github.com/hashgraph-online/hol-guard/commit/644aab46e39b5add17f9d93cb0723243528112ab)), closes [#10877](https://github.com/hashgraph-online/hol-guard/issues/10877)
+* **dashboard:** let Guard reconnect and repair itself before asking ([61d60ae](https://github.com/hashgraph-online/hol-guard/commit/61d60ae14bc6dac4a6d2f2c4d0ab7d97626214d5))
+* **files:** open the .github files of a sibling checkout ([70edcee](https://github.com/hashgraph-online/hol-guard/commit/70edcee5a771f691d92e3436f6c1661bb009d7dd)), closes [#10902](https://github.com/hashgraph-online/hol-guard/issues/10902)
+* **guard:** allow checks that a text is gone after another step ([02ee139](https://github.com/hashgraph-online/hol-guard/commit/02ee139bc23c55291460a480e54a23e53dbc1843)), closes [#10910](https://github.com/hashgraph-online/hol-guard/issues/10910)
+* **guard:** allow checks that count files named by a pattern ([9cac32b](https://github.com/hashgraph-online/hol-guard/commit/9cac32bd02b7b83f735c2647730d31c3411a2136)), closes [#10916](https://github.com/hashgraph-online/hol-guard/issues/10916)
+* **guard:** judge text a shell runs later as the command it becomes ([611a623](https://github.com/hashgraph-online/hol-guard/commit/611a623aa86c2ab332ea849c6bcfd8a940b2ebc2)), closes [#10850](https://github.com/hashgraph-online/hol-guard/issues/10850)
+* **guard:** keep a custom command's Allow inside larger commands ([785be4e](https://github.com/hashgraph-online/hol-guard/commit/785be4ed0125a3e1ae667c6383cd2b5f2fe7eedf)), closes [#10884](https://github.com/hashgraph-online/hol-guard/issues/10884)
+* **guard:** let a search finish checking a large project ([3b00fef](https://github.com/hashgraph-online/hol-guard/commit/3b00fefbab1cba2acc62005a40ba4ed6d5239071)), closes [#10931](https://github.com/hashgraph-online/hol-guard/issues/10931)
+* **guard:** let Claude Code leave a folder that was deleted during the chat ([459ae04](https://github.com/hashgraph-online/hol-guard/commit/459ae046ff56b389fba25c7e4254496e4c317ac4)), closes [#10940](https://github.com/hashgraph-online/hol-guard/issues/10940)
+* **guard:** publish the policy when a newer security observation lands meanwhile ([c00be70](https://github.com/hashgraph-online/hol-guard/commit/c00be70857c1d3df68df634d312eacbec92aa1de)), closes [#10944](https://github.com/hashgraph-online/hol-guard/issues/10944)
+* **guard:** run a project script in the sandbox when a plain setting comes first ([0ab5256](https://github.com/hashgraph-online/hol-guard/commit/0ab52565916724fb8b7c66966cd68e624a9e0949)), closes [#10936](https://github.com/hashgraph-online/hol-guard/issues/10936)
+* **guard:** run tests in pnpm projects on Linux ([603f5ca](https://github.com/hashgraph-online/hol-guard/commit/603f5ca4e7626d2263b4228d39ff7491e5a5d902)), closes [#10900](https://github.com/hashgraph-online/hol-guard/issues/10900)
+* **sandbox:** let a uv environment's own programs run when the store links them ([2e2cc71](https://github.com/hashgraph-online/hol-guard/commit/2e2cc71da12b9291a96a3b57514b7cd3ee95220d)), closes [#10894](https://github.com/hashgraph-online/hol-guard/issues/10894)
+* **scanner:** leave unused tests and CI scripts out of MCP scans ([#10872](https://github.com/hashgraph-online/hol-guard/issues/10872)) ([7b747c9](https://github.com/hashgraph-online/hol-guard/commit/7b747c9d77d7dfe52fcff6a65643bba2a779e3ee))
+* **scanner:** tell eval calls apart from comments and documentation ([dd2f9fd](https://github.com/hashgraph-online/hol-guard/commit/dd2f9fd02821e41c8ec9f08534d6fb576f4afd1f))
+* **search:** let project-wide globs pass dependencies borrowed from another checkout ([ece3089](https://github.com/hashgraph-online/hol-guard/commit/ece308923fdde6cd9c4044ad9130c02a6f9ab468)), closes [#10880](https://github.com/hashgraph-online/hol-guard/issues/10880)
+* **shell:** keep a GitHub CLI command's own answer behind a harmless setting ([def2931](https://github.com/hashgraph-online/hol-guard/commit/def293154631e843fadda0049862659f6a862b0a)), closes [#10943](https://github.com/hashgraph-online/hol-guard/issues/10943)
+* **shell:** let filtered reads fill a scratch file and Git reads feed inline Python ([3cd6ca2](https://github.com/hashgraph-online/hol-guard/commit/3cd6ca29fa4b86d17b11c41d289da5df7df0d6ad)), closes [#10926](https://github.com/hashgraph-online/hol-guard/issues/10926)
+* **shell:** list a missing Python environment folder without asking ([62953b7](https://github.com/hashgraph-online/hol-guard/commit/62953b7cb40a67f668e561e233dabb42ff4850d6)), closes [#10921](https://github.com/hashgraph-online/hol-guard/issues/10921)
+* **shell:** read values a command list looks up or builds from a loop variable ([1609f55](https://github.com/hashgraph-online/hol-guard/commit/1609f55bbf4d07609f8574e0757510a1679189c8)), closes [#10882](https://github.com/hashgraph-online/hol-guard/issues/10882)
+* **shell:** review a program a command looks up instead of blocking it ([a7e0587](https://github.com/hashgraph-online/hol-guard/commit/a7e058765a56a499adb011a8f4c849e5dd82cb6e)), closes [#10887](https://github.com/hashgraph-online/hol-guard/issues/10887)
+* **shell:** review a project script run beside a command that prints a lookup ([285aa0f](https://github.com/hashgraph-online/hol-guard/commit/285aa0f2a9af985186e0742b59be9926103578b7)), closes [#10897](https://github.com/hashgraph-online/hol-guard/issues/10897)
+* **shell:** review a script a command wrote beside one the project has ([d5d3336](https://github.com/hashgraph-online/hol-guard/commit/d5d33365f023528d5c55ae1e82a3b64547dee00b)), closes [#10892](https://github.com/hashgraph-online/hol-guard/issues/10892)
+* **shell:** review rewritten scripts, heredoc programs and copied lookups instead of blocking them ([373fe4b](https://github.com/hashgraph-online/hol-guard/commit/373fe4bbb2c7796fbe69a094e599489c219c33c5)), closes [#10935](https://github.com/hashgraph-online/hol-guard/issues/10935)
+
+
+### Performance Improvements
+
+* **ci:** build and collect only what each test job runs ([9952b6a](https://github.com/hashgraph-online/hol-guard/commit/9952b6a1fe48a0ef11dc19247a7a35ea5dff8a33)), closes [#10922](https://github.com/hashgraph-online/hol-guard/issues/10922)
+* **ci:** cut pull-request build and gate time ([db89c40](https://github.com/hashgraph-online/hol-guard/commit/db89c4048e2bddfd4acafc1efd9e6e5b12012b7a)), closes [#10878](https://github.com/hashgraph-online/hol-guard/issues/10878)
+* **cigar:** fit Codex's chat size to the user's own chats ([7ec847f](https://github.com/hashgraph-online/hol-guard/commit/7ec847f06cbffe8675e881963b383c7031b06d8b)), closes [#10895](https://github.com/hashgraph-online/hol-guard/issues/10895)
+* **cigar:** hand Codex its own findings back after a chat summary ([b27dce7](https://github.com/hashgraph-online/hol-guard/commit/b27dce70b1d2a6a08ab7ecdde20b6f65a100c40c)), closes [#10883](https://github.com/hashgraph-online/hol-guard/issues/10883)
+* **ci:** rebuild only the native crates a pull request changes ([646d677](https://github.com/hashgraph-online/hol-guard/commit/646d677b58417ee8d9ebfd88311674159f0a01af)), closes [#10938](https://github.com/hashgraph-online/hol-guard/issues/10938)
+* **ci:** shorten the pull request job chains ([cc51e91](https://github.com/hashgraph-online/hol-guard/commit/cc51e91241c476dec7c61bb0d4534d12f180f53f)), closes [#10912](https://github.com/hashgraph-online/hol-guard/issues/10912)
+* **ci:** split slow installed checks and build the Mac runtime with enough memory ([8dd4dbc](https://github.com/hashgraph-online/hol-guard/commit/8dd4dbcfe77f030efbfe0803b8b12a4a98de1da8)), closes [#10930](https://github.com/hashgraph-online/hol-guard/issues/10930)
+* **ci:** spread the slowest timing and Windows checks more evenly ([031e929](https://github.com/hashgraph-online/hol-guard/commit/031e9297abdb9311d39ae4d62be006ff073ffca6)), closes [#10939](https://github.com/hashgraph-online/hol-guard/issues/10939)
+* **ci:** start pull request builds from saved compiler state and share test setup ([2199126](https://github.com/hashgraph-online/hol-guard/commit/21991266f44509baad88142b7d4201fe72eeb377)), closes [#10898](https://github.com/hashgraph-online/hol-guard/issues/10898)
+* **ci:** start pull request test builds from main's saved compiler state ([b5f096e](https://github.com/hashgraph-online/hol-guard/commit/b5f096e899f2b401a4135e21512733a88aba395b)), closes [#10907](https://github.com/hashgraph-online/hol-guard/issues/10907)
+* **shell:** prove each grep in a command once ([52ded72](https://github.com/hashgraph-online/hol-guard/commit/52ded7200b6b81d87ca6dde82da7ff0cb796ee62)), closes [#10914](https://github.com/hashgraph-online/hol-guard/issues/10914)
+
+
+### Documentation
+
+* **guard:** explain what happens after a Claude Code approval ([e0d4e5c](https://github.com/hashgraph-online/hol-guard/commit/e0d4e5c6aa34306d2984e57eac80a7f0a21e391a))
+
 ## [3.63.0](https://github.com/hashgraph-online/hol-guard/compare/v3.62.0...v3.63.0) (2026-12-23)
 
 
